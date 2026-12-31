@@ -1,4 +1,4 @@
-namespace Vize_hazırlık
+namespace LibraryManagementSystem
 {
     internal static class Program
     {

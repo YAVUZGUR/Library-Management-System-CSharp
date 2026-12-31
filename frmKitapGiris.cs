@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Vize_hazırlık
+namespace LibraryManagementSystem
 {
     public partial class frmKitapGiris : Form
     {
@@ -25,11 +25,11 @@ namespace Vize_hazırlık
         private void btnTemizle_Click(object sender, EventArgs e)
         {
             // TextBox'ların içini temizliyoruz
-            txtKitapAdi.Clear(); // veya txtKitapAdi.Text = "";
+            txtKitapAdi.Clear();
             txtYazar.Clear();
             txtISBN.Clear();
-            txtYayinevi.Clear(); // Eğer ismini txtYayinevi yaptıysan
-            txtYil.Clear();      // Eğer ismini txtYil yaptıysan
+            txtYayinevi.Clear();
+            txtYil.Clear();
 
             // ComboBox'lardaki seçimleri kaldırıyoruz (-1 hiçbir şey seçili değil demektir)
             cmbKategori.SelectedIndex = -1;
@@ -43,7 +43,7 @@ namespace Vize_hazırlık
         {
             try
             {
-                // 1. Boş Alan Kontrolü (Hocanın 10 puanlık Genel Kalite kriteri için)
+                // 1. Boş Alan Kontrolü
                 if (string.IsNullOrWhiteSpace(txtKitapAdi.Text) ||
                     string.IsNullOrWhiteSpace(txtYazar.Text) ||
                     cmbKategori.SelectedIndex == -1)
@@ -70,14 +70,14 @@ namespace Vize_hazırlık
                 Kitap.KitapListesi.Add(yeniKitap);
 
                 // 3. Başarı Mesajı
-                MessageBox.Show($"'{yeniKitap.Ad}' isimli kitap başarıyla oluşturuldu!\n(Bir sonraki adımda bunu listeye aktaracağız)", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"'{yeniKitap.Ad}' isimli kitap başarıyla oluşturuldu!", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 // 4. Ekleme bittikten sonra formu yeni kayıt için otomatik temizleyelim
                 btnTemizle.PerformClick();
             }
             catch (Exception ex)
             {
-                // Yine Genel Kalite kriteri olan try-catch hata yönetimi
+                // Beklenmeyen hataları kullanıcıya göster
                 MessageBox.Show("Bir hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

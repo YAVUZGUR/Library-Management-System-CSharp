@@ -1,4 +1,4 @@
-namespace Vize_hazırlık
+namespace LibraryManagementSystem
 {
     public partial class Form1 : Form
     {

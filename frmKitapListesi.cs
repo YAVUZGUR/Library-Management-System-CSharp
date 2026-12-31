@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
 
-namespace Vize_hazırlık
+namespace LibraryManagementSystem
 {
     public partial class frmKitapListesi : Form
     {
@@ -84,15 +84,14 @@ namespace Vize_hazırlık
 
                     Kitap.KitapListesi.Clear();
 
-                    // DİKKAT: Burası tam olarak "Kitap" olmalı (Hocanın XML'indeki etiket adı)
-                    // Eğer senin kodunda "Kitaplar" yazıyorsa 0 sonuç verir.
+                    // Etiket adı kaydederken kullanılan "Kitap" ile aynı olmalı
                     var kitaplar = xmlDosyasi.Descendants("Kitap");
 
                     foreach (XElement element in kitaplar)
                     {
                         Kitap okunanKitap = new Kitap();
 
-                        // Element isimlerinin büyük/küçük harfine çok dikkat!
+                        // Element isimleri büyük/küçük harfe duyarlıdır
                         okunanKitap.Ad = element.Element("Ad")?.Value ?? "";
                         okunanKitap.Yazar = element.Element("Yazar")?.Value ?? "";
                         okunanKitap.Kategori = element.Element("Kategori")?.Value ?? "";
